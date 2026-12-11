@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiFi Heatmap – Privacy Policy</title>
+<style>
+  :root { --bg:#fff; --fg:#1b1b1f; --muted:#5d5d66; --line:#dcdce3; --accent:#c25e00; --card:#f2f5f9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0c131c; --fg:#e1e8f1; --muted:#a3b2c4; --line:#223144; --accent:#ff9d3c; --card:#15202d; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.9rem; margin:0 0 4px; }
+  h2 { font-size:1.25rem; margin:36px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+  p, li { color:var(--fg); }
+  .muted { color:var(--muted); }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border:1px solid var(--line); }
+  th { background:var(--card); }
+  .box { background:var(--card); border-radius:12px; padding:12px 16px; margin:12px 0; }
+  code { background:var(--card); padding:1px 5px; border-radius:4px; }
+  .lang-switch { font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="lang-switch"><a href="privacy.html">Deutsch</a> &middot; <strong>English</strong></p>
+
+<h1>WiFi Heatmap</h1>
+<p class="muted">Privacy Policy &middot; Last updated: 11 December 2026</p>
+
+<div class="box">
+  <strong>In short.</strong> WiFi Heatmap measures the WiFi signal of your home while you walk around with
+  your phone, and draws a map of it. It has no account and no server of its own: your surveys stay on
+  your phone. Android requires the location permission to let an app see WiFi network names, but
+  <strong>WiFi Heatmap never reads, stores or sends your GPS position</strong>. The app contacts a few
+  third-party services only when you run a speed test or an Internet diagnostic, and it shows ads through
+  Google AdMob. Details below.
+</div>
+
+<h2>1. Who is responsible</h2>
+<p>
+  The app &ldquo;WiFi Heatmap&rdquo; (package <code>com.ameqninsoft.wifiheatmap</code>) is published by
+  the individual developer <strong>AMEQNIN</strong>, based in Germany.<br>
+  Contact for anything related to privacy: <a href="mailto:ameqninsoft@gmail.com">ameqninsoft@gmail.com</a><br>
+  Full name, postal address and a contact form: see the <a href="impressum.html">legal notice (Impressum)</a>.
+</p>
+
+<h2>2. What stays on your device</h2>
+<p>The following is processed and stored <strong>only on your phone</strong> and is never sent to us:</p>
+<ul>
+  <li>your surveys: the path you walked (in metres from your starting point, not geographic coordinates), the signal
+    strength measured along it, floors, the markers you placed (router, repeater, rooms) and their names;</li>
+  <li>WiFi information read from Android: the name (SSID) of the networks around you, the identifier (BSSID) of the
+    access points, band, channel, link speed and signal strength;</li>
+  <li>speed, latency and stability measurements, the history of speed tests, the results of Internet diagnostics
+    and of sentinel mode sessions;</li>
+  <li>the floor-plan pictures you choose to place under the map (copied into the app&rsquo;s private storage);</li>
+  <li>your settings (language, step length, alerts, speed-test service, local station address).</li>
+</ul>
+<p>
+  This data only leaves your phone if you decide so: when you export or share an image, a survey file or a PDF
+  report (it then contains the network name, the measurements and, in a survey file, the access-point identifiers),
+  or through the Android backup described in section 9.
+</p>
+
+<h2>3. Location: why WiFi Heatmap asks for it</h2>
+<div class="box">
+  <strong>WiFi Heatmap does not use your location.</strong> It never reads your GPS position, never stores it and
+  never sends it anywhere.
+</div>
+<p>
+  Since Android 8, Android only gives an app the <strong>name of the WiFi network</strong> you are connected to,
+  the <strong>list of nearby networks</strong> (WiFi scan) and the <strong>access-point identifiers</strong> if
+  the app holds the location permission and location is turned on in the phone. Android applies this rule because
+  WiFi networks could, in theory, be used to estimate where a phone is. WiFi Heatmap needs exactly this WiFi
+  information to work:
+</p>
+<ul>
+  <li>to show and follow the network you are mapping, by its name;</li>
+  <li>to list the networks around you so you can choose one, and to measure a network you are not connected to;</li>
+  <li>to analyse the WiFi channels used by your neighbours and suggest the best one;</li>
+  <li>to detect when your phone switches from one access point (router or repeater) to another.</li>
+</ul>
+<p>
+  The permission is only used while the app is open. WiFi Heatmap does not request background location. Without it,
+  the app still works with the network you are connected to, but Android hides its name and the list of networks
+  stays empty. You can refuse or withdraw the permission at any time in Android Settings &rsaquo; Apps &rsaquo;
+  WiFi Heatmap &rsaquo; Permissions.
+</p>
+
+<h2>4. Permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Why WiFi Heatmap needs it</th></tr>
+  <tr><td>Location (precise and approximate)</td><td>Required by Android to read WiFi network names, scan results and access-point identifiers (see section 3). Your position is never read.</td></tr>
+  <tr><td>Nearby devices / nearby WiFi (Android 13 and later)</td><td>To scan the WiFi networks around you. Declared to Android as &ldquo;not used for location&rdquo;.</td></tr>
+  <tr><td>Physical activity</td><td>To use the phone&rsquo;s step detector, so the path you walk is drawn on the map. Steps are counted on the phone and are not stored outside your surveys. Optional: without it, the app detects steps with the accelerometer.</td></tr>
+  <tr><td>WiFi state (read and change)</td><td>To read the signal of the connected network and to start WiFi scans.</td></tr>
+  <tr><td>Internet and network state</td><td>For speed tests, Internet diagnostics, sentinel mode, the local station and ads (sections 5 to 7).</td></tr>
+  <tr><td>Vibration</td><td>To vibrate according to the signal while you walk or look for the best spot, if you turn it on.</td></tr>
+  <tr><td>Write to shared storage (Android 9 and earlier only)</td><td>To save an exported map image in your gallery. Later Android versions do not need it.</td></tr>
+  <tr><td>Advertising ID</td><td>Used by Google AdMob to serve ads (section 7).</td></tr>
+</table>
+<p>
+  WiFi Heatmap does not use the camera. A local-station QR code is read by your phone&rsquo;s own camera app,
+  which then opens WiFi Heatmap.
+</p>
+
+<h2>5. Speed tests and Internet diagnostics</h2>
+<p>
+  When <strong>you</strong> start a speed test (also while walking, if you turn it on), an Internet diagnostic,
+  or sentinel mode, WiFi Heatmap contacts the services below. Like any Internet request, they receive your
+  <strong>public IP address</strong> and technical connection data. WiFi Heatmap never sends them your surveys,
+  your network name or any identifier of yours.
+</p>
+<table>
+  <tr><th>Service</th><th>When</th><th>Data</th></tr>
+  <tr>
+    <td>Cloudflare speed test<br><a href="https://speed.cloudflare.com">speed.cloudflare.com</a></td>
+    <td>Speed test with the &ldquo;Cloudflare&rdquo; or &ldquo;Automatic&rdquo; service</td>
+    <td>Downloads and uploads blocks of meaningless test data to measure speed and latency.
+      <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</td>
+  </tr>
+  <tr>
+    <td>Measurement Lab (M-Lab)<br><a href="https://www.measurementlab.net">measurementlab.net</a></td>
+    <td>Speed test with the &ldquo;M-Lab&rdquo; service, or with &ldquo;Automatic&rdquo; when Cloudflare does not respond</td>
+    <td>Finds the nearest M-Lab server, then measures speed with the open NDT7 protocol.
+      <strong>M-Lab publishes the results of every test as open data, including your public IP address</strong>
+      and the measured speeds. This is why the app labels this service &ldquo;results are published&rdquo;.
+      <a href="https://www.measurementlab.net/privacy/">M-Lab privacy policy</a>.</td>
+  </tr>
+  <tr>
+    <td>Cloudflare<br>(<code>www.cloudflare.com/cdn-cgi/trace</code>)</td>
+    <td>Internet diagnostic</td>
+    <td>Returns your public IP address, your country and the Cloudflare data centre used, which the diagnostic shows to you. Nothing is stored by WiFi Heatmap outside your phone.</td>
+  </tr>
+  <tr>
+    <td>Cloudflare DNS (1.1.1.1) and Google Public DNS (8.8.8.8)</td>
+    <td>Internet diagnostic, sentinel mode</td>
+    <td>Pings and DNS response-time checks. The DNS test asks for random, non-existent names under
+      <code>example.com</code>, so no real browsing information is sent.</td>
+  </tr>
+</table>
+<p>
+  You choose the speed-test service in Settings. If you only use the local station (section 6) for speed tests,
+  no request is sent to the services above for those tests. WiFi Heatmap also checks your own router (ping) to
+  measure stability: this stays inside your home network.
+</p>
+
+<h2>6. Local WiFi station (two phones)</h2>
+<p>
+  WiFi Heatmap can measure the speed of your WiFi alone, without the Internet, by using a second phone placed
+  near the router as a &ldquo;station&rdquo; (Tools &rsaquo; Local WiFi station). This feature is optional.
+</p>
+<ul>
+  <li><strong>Local network only.</strong> The two phones talk to each other directly over your WiFi network
+    (TCP port 47615). Nothing goes through the Internet or through a server of ours.</li>
+  <li><strong>What is visible on your network.</strong> While the station is on, it announces itself on the local
+    network (mDNS/DNS-SD) with the brand and model of the phone (for example &ldquo;motorola moto x4&rdquo;), so the
+    other phone can find it. Its QR code contains the same name and the phone&rsquo;s local IP address.</li>
+  <li><strong>What is sent.</strong> Only meaningless test data, to measure speed. No survey or personal data.</li>
+  <li><strong>Security.</strong> The link is not encrypted by the app; use it on a network you trust (your home WiFi).
+    The station stops when you leave its screen.</li>
+</ul>
+
+<h2>7. Advertising</h2>
+<p>
+  WiFi Heatmap displays a banner ad served by <strong>Google AdMob</strong>. To serve ads, Google may process data
+  such as your IP address, device and app information, and your Android advertising ID, according to
+  <a href="https://policies.google.com/technologies/ads">Google&rsquo;s advertising policies</a> and
+  <a href="https://policies.google.com/privacy">Privacy Policy</a>.
+</p>
+<p>
+  In the European Economic Area, the United Kingdom and Switzerland, a consent form provided by Google
+  (User Messaging Platform) asks for your choice before personalised ads are shown. You can change that choice at any
+  time in the app: Tools &rsaquo; About &rsaquo; <em>Privacy options</em>. You can also reset or delete your
+  advertising ID in Android Settings &rsaquo; Google &rsaquo; Ads.
+</p>
+<p>
+  Ads are the only source of income of this free app. WiFi Heatmap does not give AdMob any WiFi, survey or measurement data.
+</p>
+
+<h2>8. Google Play services</h2>
+<p>
+  If you choose &ldquo;Rate this app&rdquo;, the review dialog is provided by Google Play. Google processes the
+  data related to it under its own <a href="https://policies.google.com/privacy">Privacy Policy</a>.
+  If you install WiFi Heatmap from Google Play, Google also handles the installation and update data.
+</p>
+
+<h2>9. Backups</h2>
+<p>
+  Depending on your device settings, Android may back up the app&rsquo;s data (for example your surveys and
+  settings) to your Google account (Android Auto Backup) and restore it when you set up a new device. This is
+  handled by Google and your device, not by us.
+</p>
+
+<h2>10. Retention and deletion</h2>
+<p>
+  We keep no personal data about you on any server. Data stored by the app (section 2) stays until you delete it
+  in the app (a survey, the history) or until you uninstall the app or clear its data in Android Settings.
+  There is no account to delete. Files you exported or shared (images, survey files, PDF reports) are ordinary files:
+  they stay where you put them until you delete them yourself.
+</p>
+
+<h2>11. Children</h2>
+<p>WiFi Heatmap is not directed at children under 13 (or under 16 where local law sets that age) and does not knowingly collect their personal data.</p>
+
+<h2>12. Your rights</h2>
+<p>
+  If you are in the European Economic Area, the United Kingdom or elsewhere with similar laws, you have the
+  right to access, correct, delete, restrict or port your personal data, to object to its processing, to withdraw
+  your consent, and to lodge a complaint with a data protection authority. Because we do not hold personal data
+  about you, most of these requests concern the third parties listed above; you can also write to us at
+  <a href="mailto:ameqninsoft@gmail.com">ameqninsoft@gmail.com</a> and we will help as far as we can.
+</p>
+
+<h2>13. Security</h2>
+<p>
+  Requests to Cloudflare, M-Lab and Google AdMob use encrypted connections (HTTPS or secure WebSocket). Pings and DNS checks
+  are not encrypted, as is normal for these protocols, and carry no personal content. Data stored on your device is
+  protected by Android&rsquo;s app sandbox. The local station (section 6) does not use the Internet.
+</p>
+
+<h2>14. Changes to this policy</h2>
+<p>
+  If the app&rsquo;s behaviour changes (for example a new service is used), this page is updated and the date at
+  the top is changed. The current version is always available at this address.
+</p>
+
+<h2>15. Contact</h2>
+<p>
+  AMEQNIN &middot; Germany &middot; <a href="mailto:ameqninsoft@gmail.com">ameqninsoft@gmail.com</a><br>
+  Full legal notice (name, address, contact form): <a href="impressum.html">impressum.html</a>
+</p>
+
+</main>
+</body>
+</html>

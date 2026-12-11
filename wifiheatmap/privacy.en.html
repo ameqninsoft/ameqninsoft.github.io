@@ -36,8 +36,8 @@
   <strong>In short.</strong> WiFi Heatmap measures the WiFi signal of your home while you walk around with
   your phone, and draws a map of it. It has no account and no server of its own: your surveys stay on
   your phone. Android requires the location permission to let an app see WiFi network names, but
-  <strong>WiFi Heatmap never reads, stores or sends your GPS position</strong>. The app contacts a few
-  third-party services only when you run a speed test or an Internet diagnostic, and it shows ads through
+  <strong>WiFi Heatmap never reads, stores or sends your GPS position</strong>. The app contacts third-party
+  services when you run a speed test, an Internet diagnostic or sentinel mode, and it shows ads through
   Google AdMob. Details below.
 </div>
 
@@ -52,20 +52,31 @@
 <h2>2. What stays on your device</h2>
 <p>The following is processed and stored <strong>only on your phone</strong> and is never sent to us:</p>
 <ul>
-  <li>your surveys: the path you walked (in metres from your starting point, not geographic coordinates), the signal
-    strength measured along it, floors, the markers you placed (router, repeater, rooms) and their names;</li>
+  <li>your surveys: their name, the path you walked (in metres from your starting point, not geographic coordinates),
+    the signal strength measured along it, floors, the markers you placed (router, repeater, rooms) and their names,
+    and the survey in progress, saved automatically;</li>
   <li>WiFi information read from Android: the name (SSID) of the networks around you, the identifier (BSSID) of the
-    access points, band, channel, link speed and signal strength;</li>
-  <li>speed, latency and stability measurements, the history of speed tests, the results of Internet diagnostics
-    and of sentinel mode sessions;</li>
-  <li>the floor-plan pictures you choose to place under the map (copied into the app&rsquo;s private storage);</li>
-  <li>your settings (language, step length, alerts, speed-test service, local station address).</li>
+    access points, band, channel, link speed, signal strength and the moments your phone switched access point;</li>
+  <li>speed, latency and stability measurements and the history of speed tests;</li>
+  <li>the results of Internet diagnostics (the last 100 are kept), which include the network name, <strong>your public
+    IP address, your country</strong>, the Cloudflare data centre used, your router&rsquo;s local address and your DNS
+    servers;</li>
+  <li>sentinel mode sessions: times, response times of your router and of the Internet, signal strength, speeds and outages;</li>
+  <li>the floor-plan pictures you choose to place under the map (copied into the app&rsquo;s private storage and
+    re-encoded, which removes their photo metadata);</li>
+  <li>your settings (language, step length, alerts, the network you selected, speed-test service, local station
+    address, sentinel options).</li>
 </ul>
-<p>
-  This data only leaves your phone if you decide so: when you export or share an image, a survey file or a PDF
-  report (it then contains the network name, the measurements and, in a survey file, the access-point identifiers),
-  or through the Android backup described in section 9.
-</p>
+<p>This data only leaves your phone if you decide so:</p>
+<ul>
+  <li>when you export or share something. A <strong>survey file</strong> contains the survey and marker names, the
+    network name, the measurements, the access-point identifiers and your floor-plan pictures. A <strong>map image</strong>
+    or <strong>survey PDF</strong> contains the map, the floor plan, marker and room names and the network name. A
+    <strong>diagnostic report</strong> (PDF or text) contains your public IP address and your router&rsquo;s address and,
+    in the PDF, the network name, DNS servers and country. A <strong>sentinel report</strong> contains times,
+    availability, response times, speeds and outages;</li>
+  <li>through the Android backup described in section 9.</li>
+</ul>
 
 <h2>3. Location: why WiFi Heatmap asks for it</h2>
 <div class="box">
@@ -86,10 +97,15 @@
   <li>to detect when your phone switches from one access point (router or repeater) to another.</li>
 </ul>
 <p>
-  The permission is only used while the app is open. WiFi Heatmap does not request background location. Without it,
-  the app still works with the network you are connected to, but Android hides its name and the list of networks
-  stays empty. You can refuse or withdraw the permission at any time in Android Settings &rsaquo; Apps &rsaquo;
-  WiFi Heatmap &rsaquo; Permissions.
+  The app only checks whether location is turned on; it never asks Android for a position. The permission is only used
+  while the app is open, and WiFi Heatmap does not request background location. Before Android asks, the app shows a
+  screen explaining why.
+</p>
+<p>
+  Without the permission: on Android 12 and earlier, Android hides the network names and the list of networks stays
+  empty; on Android 13 and later, the &ldquo;Nearby devices&rdquo; permission is enough to list the networks, but
+  Android may still hide the name of the network you are connected to. You can refuse or withdraw the permission at
+  any time in Android Settings &rsaquo; Apps &rsaquo; WiFi Heatmap &rsaquo; Permissions.
 </p>
 
 <h2>4. Permissions</h2>
@@ -97,33 +113,41 @@
   <tr><th>Permission</th><th>Why WiFi Heatmap needs it</th></tr>
   <tr><td>Location (precise and approximate)</td><td>Required by Android to read WiFi network names, scan results and access-point identifiers (see section 3). Your position is never read.</td></tr>
   <tr><td>Nearby devices / nearby WiFi (Android 13 and later)</td><td>To scan the WiFi networks around you. Declared to Android as &ldquo;not used for location&rdquo;.</td></tr>
-  <tr><td>Physical activity</td><td>To use the phone&rsquo;s step detector, so the path you walk is drawn on the map. Steps are counted on the phone and are not stored outside your surveys. Optional: without it, the app detects steps with the accelerometer.</td></tr>
   <tr><td>WiFi state (read and change)</td><td>To read the signal of the connected network and to start WiFi scans.</td></tr>
   <tr><td>Internet and network state</td><td>For speed tests, Internet diagnostics, sentinel mode, the local station and ads (sections 5 to 7).</td></tr>
   <tr><td>Vibration</td><td>To vibrate according to the signal while you walk or look for the best spot, if you turn it on.</td></tr>
   <tr><td>Write to shared storage (Android 9 and earlier only)</td><td>To save an exported map image in your gallery. Later Android versions do not need it.</td></tr>
-  <tr><td>Advertising ID</td><td>Used by Google AdMob to serve ads (section 7).</td></tr>
+  <tr><td>Advertising ID and Android ad services (advertising ID, Topics, attribution)</td><td>Added by Google AdMob and used by it to serve and measure ads (section 7).</td></tr>
+  <tr><td>Keep awake, foreground service</td><td>Added by Google libraries for their own background tasks. WiFi Heatmap itself runs no background service.</td></tr>
 </table>
+<p>
+  WiFi Heatmap does not ask for the &ldquo;Physical activity&rdquo; permission: your steps are detected with the
+  phone&rsquo;s accelerometer, which needs no permission, and are only used to draw your path.
+</p>
 <p>
   WiFi Heatmap has no camera permission. A local-station QR code can be read in two ways: with your phone&rsquo;s own
   camera app, which then opens WiFi Heatmap; or with Settings &rsaquo; <em>Scan the station&rsquo;s QR code</em>, which
   opens the QR-code scanner provided by Google Play services (Google code scanner). That scanner uses the camera on
   your phone, under Google&rsquo;s control; WiFi Heatmap only receives the text of the code (the station&rsquo;s local
-  address and name), never a picture. See <a href="https://policies.google.com/privacy">Google&rsquo;s Privacy Policy</a>.
+  address and name), never a picture. Google may collect usage and diagnostic data about the scanner, see
+  <a href="https://policies.google.com/privacy">Google&rsquo;s Privacy Policy</a>.
 </p>
 
-<h2>5. Speed tests and Internet diagnostics</h2>
+<h2>5. Speed tests, Internet diagnostic and sentinel mode</h2>
 <p>
-  When <strong>you</strong> start a speed test (also while walking, if you turn it on), an Internet diagnostic,
-  or sentinel mode, WiFi Heatmap contacts the services below. Like any Internet request, they receive your
-  <strong>public IP address</strong> and technical connection data. WiFi Heatmap never sends them your surveys,
-  your network name or any identifier of yours.
+  WiFi Heatmap contacts the services below when you start a speed test, when you open the Internet diagnostic (it runs
+  as soon as its screen opens) and while sentinel mode is running. Like any Internet request, they receive your
+  <strong>public IP address</strong> and technical connection data, including the phone model and Android version
+  (sent by Android in the User-Agent of the Cloudflare speed test) and the app name (sent to M-Lab). WiFi Heatmap
+  never sends them your surveys, your network name or any identifier of yours.
 </p>
 <table>
   <tr><th>Service</th><th>When</th><th>Data</th></tr>
   <tr>
     <td>Cloudflare speed test<br><a href="https://speed.cloudflare.com">speed.cloudflare.com</a></td>
-    <td>Speed test with the &ldquo;Cloudflare&rdquo; or &ldquo;Automatic&rdquo; service</td>
+    <td>Speed test with the &ldquo;Cloudflare&rdquo; or &ldquo;Automatic&rdquo; service. In sentinel mode, the periodic
+      speed tests (every 30 minutes by default, can be turned off) always use Cloudflare, whatever service is selected:
+      latency, then a download of 5 seconds, at most 50 MB per test.</td>
     <td>Downloads and uploads blocks of meaningless test data to measure speed and latency.
       <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</td>
   </tr>
@@ -137,20 +161,28 @@
   </tr>
   <tr>
     <td>Cloudflare<br>(<code>www.cloudflare.com/cdn-cgi/trace</code>)</td>
-    <td>Internet diagnostic</td>
-    <td>Returns your public IP address, your country and the Cloudflare data centre used, which the diagnostic shows to you. Nothing is stored by WiFi Heatmap outside your phone.</td>
+    <td>Internet diagnostic (web page check)</td>
+    <td>Returns your public IP address, your country and the Cloudflare data centre used. The diagnostic shows them to
+      you and keeps them in its history on your phone (section 2).</td>
   </tr>
   <tr>
-    <td>Cloudflare DNS (1.1.1.1) and Google Public DNS (8.8.8.8)</td>
+    <td>Cloudflare (1.1.1.1, and 2606:4700:4700::1111 over IPv6) and Google (8.8.8.8)</td>
     <td>Internet diagnostic, sentinel mode</td>
-    <td>Pings and DNS response-time checks. The DNS test asks for random, non-existent names under
-      <code>example.com</code>, so no real browsing information is sent.</td>
+    <td>Internet diagnostic: short connections (port 443, no data sent) to measure the response time, and DNS
+      response-time checks sent to 1.1.1.1 and to your usual DNS servers (router or Internet provider). These DNS checks
+      ask for random, non-existent names under <code>example.com</code>, so no real browsing information is sent.
+      Sentinel mode: one short connection every 10 seconds to 1.1.1.1 (to 8.8.8.8 if 1.1.1.1 does not answer); no DNS.</td>
   </tr>
 </table>
 <p>
-  You choose the speed-test service in Settings. If you only use the local station (section 6) for speed tests,
-  no request is sent to the services above for those tests. WiFi Heatmap also checks your own router (ping) to
-  measure stability: this stays inside your home network.
+  You choose the speed-test service in Settings. Speed tests you start with the local station (section 6) send
+  nothing to the services above; sentinel speed tests always use Cloudflare. To measure stability, WiFi Heatmap also
+  checks your own router (ping or short connection): this stays inside your home network.
+</p>
+<p>
+  <strong>Sentinel mode</strong> keeps running (a check every 10 seconds, and speed tests as you set them) until you
+  stop it or the app is closed, even if you leave its screen or the app goes to the background. The app uses no
+  background service, so Android may pause it.
 </p>
 
 <h2>6. Local WiFi station (two phones)</h2>
@@ -160,21 +192,28 @@
 </p>
 <ul>
   <li><strong>Local network only.</strong> The two phones talk to each other directly over your WiFi network
-    (TCP port 47615). Nothing goes through the Internet or through a server of ours.</li>
+    (TCP port 47615, or another free port shown on the station). The app only accepts station addresses of your local
+    network: nothing goes through the Internet or through a server of ours.</li>
   <li><strong>What is visible on your network.</strong> While the station is on, it announces itself on the local
     network (mDNS/DNS-SD) with the brand and model of the phone (for example &ldquo;motorola moto x4&rdquo;), so the
     other phone can find it. Its QR code contains the same name and the phone&rsquo;s local IP address.</li>
-  <li><strong>What is sent.</strong> Only meaningless test data, to measure speed. No survey or personal data.</li>
+  <li><strong>You confirm the link.</strong> When a station link is opened from outside the app (a QR code read by the
+    camera app, or a link), WiFi Heatmap asks for your confirmation before connecting.</li>
+  <li><strong>What is sent.</strong> The two phones exchange their brand and model names (the station shows the name of
+    the phone linked to it), then only meaningless test data, to measure speed. No survey or personal data. If you turn
+    on continuous measurement, the walking phone runs short tests against the station while you record.</li>
   <li><strong>Security.</strong> The link is not encrypted by the app; use it on a network you trust (your home WiFi).
-    The station stops when you leave its screen.</li>
+    The station stops when you leave its screen or the app goes to the background.</li>
 </ul>
 
 <h2>7. Advertising</h2>
 <p>
-  WiFi Heatmap displays a banner ad served by <strong>Google AdMob</strong>. To serve ads, Google may process data
-  such as your IP address, device and app information, and your Android advertising ID, according to
+  WiFi Heatmap displays a banner ad served by <strong>Google AdMob</strong>. To serve and measure ads, Google may
+  process data such as your IP address, device and app information, and your Android advertising ID and, on devices
+  that support it, the Android Privacy Sandbox (Topics, attribution reporting), according to
   <a href="https://policies.google.com/technologies/ads">Google&rsquo;s advertising policies</a> and
-  <a href="https://policies.google.com/privacy">Privacy Policy</a>.
+  <a href="https://policies.google.com/privacy">Privacy Policy</a>. The consent check and the ad requests happen when
+  the app starts and while it is open.
 </p>
 <p>
   In the European Economic Area, the United Kingdom and Switzerland, a consent form provided by Google
@@ -186,26 +225,29 @@
   Ads are the only source of income of this free app. WiFi Heatmap does not give AdMob any WiFi, survey or measurement data.
 </p>
 
-<h2>8. Google Play services</h2>
+<h2>8. Google Play services and links</h2>
 <p>
-  If you choose &ldquo;Rate this app&rdquo;, the review dialog is provided by Google Play. Google processes the
-  data related to it under its own <a href="https://policies.google.com/privacy">Privacy Policy</a>.
+  If you choose &ldquo;Rate this app&rdquo;, the review dialog is provided by Google Play (or its store page opens).
+  Google processes the data related to it under its own <a href="https://policies.google.com/privacy">Privacy Policy</a>.
   If you install WiFi Heatmap from Google Play, Google also handles the installation and update data.
+  The privacy policy and the legal notice open in your browser; they are hosted on GitHub Pages.
 </p>
 
 <h2>9. Backups</h2>
 <p>
-  Depending on your device settings, Android may back up the app&rsquo;s data (for example your surveys and
-  settings) to your Google account (Android Auto Backup) and restore it when you set up a new device. This is
-  handled by Google and your device, not by us.
+  Depending on your device settings, Android may back up the app&rsquo;s data (your surveys, floor plans, diagnostic
+  history and settings) to your Google account (Android Auto Backup) and restore it when you set up a new device, or copy
+  it during a device-to-device transfer. This is handled by Google and your device, not by us.
 </p>
 
 <h2>10. Retention and deletion</h2>
 <p>
   We keep no personal data about you on any server. Data stored by the app (section 2) stays until you delete it
-  in the app (a survey, the history) or until you uninstall the app or clear its data in Android Settings.
-  There is no account to delete. Files you exported or shared (images, survey files, PDF reports) are ordinary files:
-  they stay where you put them until you delete them yourself.
+  in the app (a survey, a diagnostic, a sentinel session) or until you uninstall the app or clear its data in Android
+  Settings; the diagnostic history keeps the last 100 results. A temporary copy of an exported file stays in the
+  app&rsquo;s cache until the next export or until the cache is cleared. There is no account to delete. Files you
+  exported or shared (images, survey files, PDF reports) are ordinary files: they stay where you put them until you
+  delete them yourself.
 </p>
 
 <h2>11. Children</h2>
@@ -222,9 +264,10 @@
 
 <h2>13. Security</h2>
 <p>
-  Requests to Cloudflare, M-Lab and Google AdMob use encrypted connections (HTTPS or secure WebSocket). Pings and DNS checks
-  are not encrypted, as is normal for these protocols, and carry no personal content. Data stored on your device is
-  protected by Android&rsquo;s app sandbox. The local station (section 6) does not use the Internet.
+  Requests to Cloudflare&rsquo;s speed test and diagnostic page, to M-Lab and to Google use encrypted connections (HTTPS or
+  secure WebSocket). The short response-time connections and the DNS checks are not encrypted, as is normal for these
+  checks, and carry no personal content. Data stored on your device is protected by Android&rsquo;s app sandbox. The
+  local station (section 6) stays on your local network and is not encrypted.
 </p>
 
 <h2>14. Changes to this policy</h2>

@@ -37,8 +37,8 @@
   Telefon durch die Räume gehen, und zeichnet daraus eine Karte. Es gibt kein Konto und keinen eigenen Server:
   Ihre Messungen bleiben auf Ihrem Telefon. Android verlangt die Standortberechtigung, damit eine App
   WLAN-Namen sehen darf, aber <strong>WiFi Heatmap liest, speichert und sendet Ihren GPS-Standort niemals</strong>.
-  Die App kontaktiert externe Dienste nur, wenn Sie einen Geschwindigkeitstest oder eine Internet-Diagnose starten,
-  und zeigt Werbung über Google AdMob an. Details weiter unten.
+  Die App kontaktiert externe Dienste, wenn Sie einen Speedtest, eine Internet-Diagnose oder den Wächtermodus
+  starten, und zeigt Werbung über Google AdMob an. Details weiter unten.
 </div>
 
 <h2>1. Wer verantwortlich ist</h2>
@@ -52,20 +52,34 @@
 <h2>2. Was auf Ihrem Gerät bleibt</h2>
 <p>Folgende Daten werden <strong>ausschließlich auf Ihrem Telefon</strong> verarbeitet und gespeichert und niemals an uns gesendet:</p>
 <ul>
-  <li>Ihre Messungen: der zurückgelegte Weg (in Metern ab Ihrem Startpunkt, keine geografischen Koordinaten), die
-    dabei gemessene Signalstärke, Etagen, die von Ihnen gesetzten Markierungen (Router, Repeater, Räume) und deren Namen;</li>
+  <li>Ihre Messungen: deren Name, der zurückgelegte Weg (in Metern ab Ihrem Startpunkt, keine geografischen
+    Koordinaten), die dabei gemessene Signalstärke, Etagen, die von Ihnen gesetzten Markierungen (Router, Repeater,
+    Räume) und deren Namen sowie die laufende Messung, die automatisch gesichert wird;</li>
   <li>von Android gelesene WLAN-Informationen: der Name (SSID) der Netzwerke in Ihrer Umgebung, die Kennung (BSSID) der
-    Zugangspunkte, Frequenzband, Kanal, Verbindungsgeschwindigkeit und Signalstärke;</li>
-  <li>Messungen von Geschwindigkeit, Latenz und Stabilität, der Verlauf der Geschwindigkeitstests, die Ergebnisse der
-    Internet-Diagnosen und der Sitzungen im Wächtermodus;</li>
-  <li>die Grundriss-Bilder, die Sie unter die Karte legen (in den privaten Speicher der App kopiert);</li>
-  <li>Ihre Einstellungen (Sprache, Schrittlänge, Hinweise, Dienst für den Geschwindigkeitstest, Adresse der lokalen Station).</li>
+    Zugangspunkte, Frequenzband, Kanal, Verbindungsgeschwindigkeit, Signalstärke und die Zeitpunkte, zu denen Ihr
+    Telefon den Zugangspunkt gewechselt hat;</li>
+  <li>Messungen von Geschwindigkeit, Latenz und Stabilität sowie der Verlauf der Speedtests;</li>
+  <li>die Ergebnisse der Internet-Diagnosen (die letzten 100 werden aufbewahrt). Sie enthalten den Netzwerknamen,
+    <strong>Ihre öffentliche IP-Adresse, Ihr Land</strong>, das verwendete Cloudflare-Rechenzentrum, die lokale
+    Adresse Ihres Routers und Ihre DNS-Server;</li>
+  <li>die Sitzungen im Wächtermodus: Zeitpunkte, Antwortzeiten von Router und Internet, Signalstärke, Geschwindigkeiten
+    und Ausfälle;</li>
+  <li>die Grundriss-Bilder, die Sie unter die Karte legen (in den privaten Speicher der App kopiert und neu kodiert,
+    wodurch ihre Foto-Metadaten entfernt werden);</li>
+  <li>Ihre Einstellungen (Sprache, Schrittlänge, Hinweise, das gewählte Netzwerk, Dienst für den Speedtest, Adresse der
+    lokalen Station, Optionen des Wächtermodus).</li>
 </ul>
-<p>
-  Diese Daten verlassen Ihr Telefon nur, wenn Sie es so entscheiden: wenn Sie ein Bild, eine Messdatei oder einen
-  PDF-Bericht exportieren oder teilen (darin sind dann der Netzwerkname, die Messwerte und in einer Messdatei die
-  Kennungen der Zugangspunkte enthalten), oder über die in Abschnitt 9 beschriebene Android-Sicherung.
-</p>
+<p>Diese Daten verlassen Ihr Telefon nur, wenn Sie es so entscheiden:</p>
+<ul>
+  <li>wenn Sie etwas exportieren oder teilen. Eine <strong>Messdatei</strong> enthält die Namen der Messung und der
+    Markierungen, den Netzwerknamen, die Messwerte, die Kennungen der Zugangspunkte und Ihre Grundriss-Bilder. Ein
+    <strong>Kartenbild</strong> oder ein <strong>PDF-Bericht der Messung</strong> enthält die Karte, den Grundriss, die
+    Namen der Markierungen und Räume und den Netzwerknamen. Ein <strong>Diagnosebericht</strong> (PDF oder Text)
+    enthält Ihre öffentliche IP-Adresse und die Adresse Ihres Routers und im PDF außerdem den Netzwerknamen, die
+    DNS-Server und das Land. Ein <strong>Bericht des Wächtermodus</strong> enthält Zeitpunkte, Verfügbarkeit,
+    Antwortzeiten, Geschwindigkeiten und Ausfälle;</li>
+  <li>über die in Abschnitt 9 beschriebene Android-Sicherung.</li>
+</ul>
 
 <h2>3. Standort: warum WiFi Heatmap danach fragt</h2>
 <div class="box">
@@ -86,10 +100,15 @@
   <li>um zu erkennen, wann Ihr Telefon von einem Zugangspunkt (Router oder Repeater) zu einem anderen wechselt.</li>
 </ul>
 <p>
-  Die Berechtigung wird nur verwendet, während die App geöffnet ist. WiFi Heatmap fordert keinen Standortzugriff im
-  Hintergrund an. Ohne die Berechtigung funktioniert die App weiterhin mit dem verbundenen Netzwerk, aber Android
-  verbirgt dessen Namen und die Netzwerkliste bleibt leer. Sie können die Berechtigung jederzeit verweigern oder in den
-  Android-Einstellungen &rsaquo; Apps &rsaquo; WiFi Heatmap &rsaquo; Berechtigungen widerrufen.
+  Die App prüft nur, ob der Standort eingeschaltet ist; sie fragt Android nie nach einer Position. Die Berechtigung wird
+  nur verwendet, während die App geöffnet ist, und WiFi Heatmap fordert keinen Standortzugriff im Hintergrund an. Bevor
+  Android fragt, erklärt die App auf einem eigenen Bildschirm, wozu die Berechtigung dient.
+</p>
+<p>
+  Ohne die Berechtigung: Unter Android 12 und älter verbirgt Android die Netzwerknamen und die Netzwerkliste bleibt leer;
+  ab Android 13 genügt die Berechtigung &bdquo;Geräte in der Nähe&ldquo;, um die Netzwerke aufzulisten, Android kann
+  aber den Namen des verbundenen Netzwerks weiterhin verbergen. Sie können die Berechtigung jederzeit verweigern oder in
+  den Android-Einstellungen &rsaquo; Apps &rsaquo; WiFi Heatmap &rsaquo; Berechtigungen widerrufen.
 </p>
 
 <h2>4. Berechtigungen</h2>
@@ -97,39 +116,48 @@
   <tr><th>Berechtigung</th><th>Wofür WiFi Heatmap sie benötigt</th></tr>
   <tr><td>Standort (genau und ungefähr)</td><td>Von Android vorgeschrieben, um WLAN-Namen, Scan-Ergebnisse und Kennungen der Zugangspunkte zu lesen (siehe Abschnitt 3). Ihr Standort wird nie gelesen.</td></tr>
   <tr><td>Geräte in der Nähe / WLAN in der Nähe (ab Android 13)</td><td>Um die WLANs in Ihrer Umgebung zu scannen. Gegenüber Android als &bdquo;nicht zur Standortbestimmung verwendet&ldquo; deklariert.</td></tr>
-  <tr><td>Körperliche Aktivität</td><td>Um den Schrittsensor des Telefons zu nutzen, damit Ihr Weg auf der Karte gezeichnet wird. Die Schritte werden auf dem Telefon gezählt und nur in Ihren Messungen gespeichert. Optional: ohne sie erkennt die App Schritte über den Beschleunigungssensor.</td></tr>
   <tr><td>WLAN-Status (lesen und ändern)</td><td>Um das Signal des verbundenen Netzwerks zu lesen und WLAN-Scans zu starten.</td></tr>
-  <tr><td>Internet und Netzwerkstatus</td><td>Für Geschwindigkeitstests, Internet-Diagnosen, den Wächtermodus, die lokale Station und Werbung (Abschnitte 5 bis 7).</td></tr>
+  <tr><td>Internet und Netzwerkstatus</td><td>Für Speedtests, Internet-Diagnosen, den Wächtermodus, die lokale Station und Werbung (Abschnitte 5 bis 7).</td></tr>
   <tr><td>Vibration</td><td>Um je nach Signal zu vibrieren, während Sie gehen oder den besten Platz suchen, wenn Sie dies einschalten.</td></tr>
   <tr><td>In gemeinsamen Speicher schreiben (nur Android 9 und älter)</td><td>Um ein exportiertes Kartenbild in Ihrer Galerie zu speichern. Neuere Android-Versionen benötigen dies nicht.</td></tr>
-  <tr><td>Werbe-ID</td><td>Wird von Google AdMob zur Auslieferung von Werbung verwendet (Abschnitt 7).</td></tr>
+  <tr><td>Werbe-ID und Android-Werbedienste (Werbe-ID, Topics, Attribution)</td><td>Von Google AdMob hinzugefügt und von AdMob zur Auslieferung und Messung von Werbung verwendet (Abschnitt 7).</td></tr>
+  <tr><td>Aktiv bleiben, Dienst im Vordergrund</td><td>Von Google-Bibliotheken für deren eigene Hintergrundaufgaben hinzugefügt. WiFi Heatmap selbst betreibt keinen Hintergrunddienst.</td></tr>
 </table>
+<p>
+  WiFi Heatmap fragt nicht nach der Berechtigung &bdquo;Körperliche Aktivität&ldquo;: Ihre Schritte werden mit dem
+  Beschleunigungssensor des Telefons erkannt, der keine Berechtigung benötigt, und nur zum Zeichnen Ihres Weges verwendet.
+</p>
 <p>
   WiFi Heatmap hat keine Kameraberechtigung. Der QR-Code einer lokalen Station kann auf zwei Arten gelesen werden: mit
   der Kamera-App Ihres Telefons, die dann WiFi Heatmap öffnet; oder über Einstellungen &rsaquo; <em>QR-Code der Station
   scannen</em>, was den QR-Code-Scanner von Google Play-Diensten (Google Code Scanner) öffnet. Dieser Scanner nutzt die
   Kamera auf Ihrem Telefon unter der Kontrolle von Google; WiFi Heatmap erhält nur den Text des Codes (lokale Adresse und
-  Name der Station), niemals ein Bild. Siehe <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.
+  Name der Station), niemals ein Bild. Google kann Nutzungs- und Diagnosedaten zum Scanner erheben, siehe
+  <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.
 </p>
 
-<h2>5. Geschwindigkeitstests und Internet-Diagnose</h2>
+<h2>5. Speedtests, Internet-Diagnose und Wächtermodus</h2>
 <p>
-  Wenn <strong>Sie</strong> einen Geschwindigkeitstest (auch während des Gehens, falls eingeschaltet), eine
-  Internet-Diagnose oder den Wächtermodus starten, kontaktiert WiFi Heatmap die unten genannten Dienste. Wie bei jeder
-  Internet-Anfrage erhalten diese Ihre <strong>öffentliche IP-Adresse</strong> und technische Verbindungsdaten.
-  WiFi Heatmap sendet ihnen niemals Ihre Messungen, Ihren Netzwerknamen oder eine Kennung von Ihnen.
+  WiFi Heatmap kontaktiert die unten genannten Dienste, wenn Sie einen Speedtest starten, wenn Sie die Internet-Diagnose
+  öffnen (sie startet, sobald ihr Bildschirm geöffnet wird) und solange der Wächtermodus läuft. Wie bei jeder
+  Internet-Anfrage erhalten diese Ihre <strong>öffentliche IP-Adresse</strong> und technische Verbindungsdaten,
+  darunter das Telefonmodell und die Android-Version (von Android im User-Agent des Cloudflare-Speedtests gesendet) und
+  den Namen der App (an M-Lab gesendet). WiFi Heatmap sendet ihnen niemals Ihre Messungen, Ihren Netzwerknamen oder eine
+  Kennung von Ihnen.
 </p>
 <table>
   <tr><th>Dienst</th><th>Wann</th><th>Daten</th></tr>
   <tr>
-    <td>Cloudflare-Geschwindigkeitstest<br><a href="https://speed.cloudflare.com">speed.cloudflare.com</a></td>
-    <td>Geschwindigkeitstest mit dem Dienst &bdquo;Cloudflare&ldquo; oder &bdquo;Automatisch&ldquo;</td>
+    <td>Cloudflare-Speedtest<br><a href="https://speed.cloudflare.com">speed.cloudflare.com</a></td>
+    <td>Speedtest mit dem Dienst &bdquo;Cloudflare&ldquo; oder &bdquo;Automatisch&ldquo;. Im Wächtermodus verwenden die
+      regelmäßigen Speedtests (standardmäßig alle 30 Minuten, abschaltbar) immer Cloudflare, unabhängig vom gewählten
+      Dienst: Latenz, dann ein Download von 5 Sekunden, höchstens 50 MB pro Test.</td>
     <td>Lädt bedeutungslose Testdaten herunter und hoch, um Geschwindigkeit und Latenz zu messen.
       <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</td>
   </tr>
   <tr>
     <td>Measurement Lab (M-Lab)<br><a href="https://www.measurementlab.net">measurementlab.net</a></td>
-    <td>Geschwindigkeitstest mit dem Dienst &bdquo;M-Lab&ldquo;, oder mit &bdquo;Automatisch&ldquo;, wenn Cloudflare nicht antwortet</td>
+    <td>Speedtest mit dem Dienst &bdquo;M-Lab&ldquo;, oder mit &bdquo;Automatisch&ldquo;, wenn Cloudflare nicht antwortet</td>
     <td>Sucht den nächstgelegenen M-Lab-Server und misst die Geschwindigkeit mit dem offenen Protokoll NDT7.
       <strong>M-Lab veröffentlicht die Ergebnisse jedes Tests als offene Daten, einschließlich Ihrer öffentlichen
       IP-Adresse</strong> und der gemessenen Geschwindigkeiten. Deshalb kennzeichnet die App diesen Dienst mit
@@ -138,21 +166,30 @@
   </tr>
   <tr>
     <td>Cloudflare<br>(<code>www.cloudflare.com/cdn-cgi/trace</code>)</td>
-    <td>Internet-Diagnose</td>
-    <td>Liefert Ihre öffentliche IP-Adresse, Ihr Land und das verwendete Cloudflare-Rechenzentrum, die Ihnen die Diagnose anzeigt. WiFi Heatmap speichert davon nichts außerhalb Ihres Telefons.</td>
+    <td>Internet-Diagnose (Prüfung einer Webseite)</td>
+    <td>Liefert Ihre öffentliche IP-Adresse, Ihr Land und das verwendete Cloudflare-Rechenzentrum. Die Diagnose zeigt
+      sie Ihnen an und bewahrt sie in ihrem Verlauf auf Ihrem Telefon auf (Abschnitt 2).</td>
   </tr>
   <tr>
-    <td>Cloudflare DNS (1.1.1.1) und Google Public DNS (8.8.8.8)</td>
+    <td>Cloudflare (1.1.1.1, und 2606:4700:4700::1111 über IPv6) und Google (8.8.8.8)</td>
     <td>Internet-Diagnose, Wächtermodus</td>
-    <td>Pings und Messung der DNS-Antwortzeit. Der DNS-Test fragt nach zufälligen, nicht existierenden Namen unter
-      <code>example.com</code>, sodass keine echten Surfdaten gesendet werden.</td>
+    <td>Internet-Diagnose: kurze Verbindungen (Port 443, ohne gesendete Daten) zur Messung der Antwortzeit sowie
+      Messungen der DNS-Antwortzeit über 1.1.1.1 und über Ihre üblichen DNS-Server (Router oder Internetanbieter). Diese
+      DNS-Prüfungen fragen nach zufälligen, nicht existierenden Namen unter <code>example.com</code>, sodass keine echten
+      Surfdaten gesendet werden. Wächtermodus: alle 10 Sekunden eine kurze Verbindung zu 1.1.1.1 (zu 8.8.8.8, wenn 1.1.1.1
+      nicht antwortet); kein DNS.</td>
   </tr>
 </table>
 <p>
-  Den Dienst für den Geschwindigkeitstest wählen Sie in den Einstellungen. Wenn Sie für Geschwindigkeitstests nur die
-  lokale Station (Abschnitt 6) verwenden, wird für diese Tests keine Anfrage an die oben genannten Dienste gesendet.
-  WiFi Heatmap prüft außerdem Ihren eigenen Router (Ping), um die Stabilität zu messen: Dies bleibt innerhalb Ihres
-  Heimnetzes.
+  Den Dienst für den Speedtest wählen Sie in den Einstellungen. Speedtests, die Sie mit der lokalen Station
+  (Abschnitt 6) starten, senden nichts an die oben genannten Dienste; die Speedtests des Wächtermodus verwenden immer
+  Cloudflare. Zur Messung der Stabilität prüft WiFi Heatmap außerdem Ihren eigenen Router (Ping oder kurze Verbindung):
+  Dies bleibt innerhalb Ihres Heimnetzes.
+</p>
+<p>
+  Der <strong>Wächtermodus</strong> läuft weiter (alle 10 Sekunden eine Prüfung, Speedtests wie eingestellt), bis Sie
+  ihn beenden oder die App geschlossen wird, auch wenn Sie seinen Bildschirm verlassen oder die App in den Hintergrund
+  geht. Die App verwendet keinen Hintergrunddienst, daher kann Android ihn pausieren.
 </p>
 
 <h2>6. Lokale WLAN-Station (zwei Telefone)</h2>
@@ -161,22 +198,31 @@
   Nähe des Routers als &bdquo;Station&ldquo; dient (Tools &rsaquo; Lokale WLAN-Station). Diese Funktion ist optional.
 </p>
 <ul>
-  <li><strong>Nur lokales Netzwerk.</strong> Die beiden Telefone kommunizieren direkt über Ihr WLAN (TCP-Port 47615).
-    Nichts läuft über das Internet oder über einen Server von uns.</li>
+  <li><strong>Nur lokales Netzwerk.</strong> Die beiden Telefone kommunizieren direkt über Ihr WLAN (TCP-Port 47615
+    oder ein anderer freier Port, den die Station anzeigt). Die App akzeptiert nur Stationsadressen Ihres lokalen
+    Netzwerks: Nichts läuft über das Internet oder über einen Server von uns.</li>
   <li><strong>Was in Ihrem Netzwerk sichtbar ist.</strong> Solange die Station eingeschaltet ist, kündigt sie sich im
     lokalen Netzwerk (mDNS/DNS-SD) mit Hersteller und Modell des Telefons an (zum Beispiel &bdquo;motorola moto x4&ldquo;),
     damit das andere Telefon sie findet. Ihr QR-Code enthält denselben Namen und die lokale IP-Adresse des Telefons.</li>
-  <li><strong>Was gesendet wird.</strong> Nur bedeutungslose Testdaten zur Geschwindigkeitsmessung. Keine Messungen und keine personenbezogenen Daten.</li>
+  <li><strong>Sie bestätigen die Verbindung.</strong> Wird ein Stations-Link von außerhalb der App geöffnet (ein von der
+    Kamera-App gelesener QR-Code oder ein Link), fragt WiFi Heatmap vor dem Verbinden nach Ihrer Bestätigung.</li>
+  <li><strong>Was gesendet wird.</strong> Die beiden Telefone tauschen ihre Hersteller- und Modellnamen aus (die Station
+    zeigt den Namen des verbundenen Telefons an), danach nur bedeutungslose Testdaten zur Geschwindigkeitsmessung. Keine
+    Messungen und keine personenbezogenen Daten. Wenn Sie &bdquo;Kontinuierliches WLAN-Tempo&ldquo; einschalten, führt
+    das Telefon, mit dem Sie gehen, während der Aufzeichnung kurze Tests mit der Station durch.</li>
   <li><strong>Sicherheit.</strong> Die Verbindung wird von der App nicht verschlüsselt; verwenden Sie sie in einem
-    vertrauenswürdigen Netzwerk (Ihrem Heim-WLAN). Die Station stoppt, wenn Sie ihren Bildschirm verlassen.</li>
+    vertrauenswürdigen Netzwerk (Ihrem Heim-WLAN). Die Station stoppt, wenn Sie ihren Bildschirm verlassen oder die App
+    in den Hintergrund geht.</li>
 </ul>
 
 <h2>7. Werbung</h2>
 <p>
-  WiFi Heatmap zeigt ein Werbebanner von <strong>Google AdMob</strong> an. Zur Auslieferung von Werbung kann Google Daten
-  wie Ihre IP-Adresse, Geräte- und App-Informationen sowie Ihre Android-Werbe-ID verarbeiten, gemäß den
+  WiFi Heatmap zeigt ein Werbebanner von <strong>Google AdMob</strong> an. Zur Auslieferung und Messung von Werbung kann
+  Google Daten wie Ihre IP-Adresse, Geräte- und App-Informationen, Ihre Android-Werbe-ID und, auf Geräten, die dies
+  unterstützen, die Android Privacy Sandbox (Topics, Attributionsberichte) verarbeiten, gemäß den
   <a href="https://policies.google.com/technologies/ads">Werberichtlinien von Google</a> und der
-  <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.
+  <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Die Einwilligungsprüfung und die
+  Werbeanfragen erfolgen beim Start der App und während sie geöffnet ist.
 </p>
 <p>
   Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragt ein von Google bereitgestelltes
@@ -189,25 +235,30 @@
   Werbung ist die einzige Einnahmequelle dieser kostenlosen App. WiFi Heatmap gibt AdMob keine WLAN-, Mess- oder Kartendaten weiter.
 </p>
 
-<h2>8. Google-Play-Dienste</h2>
+<h2>8. Google-Play-Dienste und Links</h2>
 <p>
-  Wenn Sie &bdquo;Diese App bewerten&ldquo; wählen, wird der Bewertungsdialog von Google Play bereitgestellt. Google verarbeitet
-  die zugehörigen Daten gemäß seiner eigenen <a href="https://policies.google.com/privacy">Datenschutzerklärung</a>.
-  Wenn Sie WiFi Heatmap über Google Play installieren, verarbeitet Google außerdem die Installations- und Aktualisierungsdaten.
+  Wenn Sie &bdquo;Diese App bewerten&ldquo; wählen, wird der Bewertungsdialog von Google Play bereitgestellt (oder die
+  Store-Seite geöffnet). Google verarbeitet die zugehörigen Daten gemäß seiner eigenen
+  <a href="https://policies.google.com/privacy">Datenschutzerklärung</a>. Wenn Sie WiFi Heatmap über Google Play
+  installieren, verarbeitet Google außerdem die Installations- und Aktualisierungsdaten. Die Datenschutzerklärung und das
+  Impressum öffnen sich in Ihrem Browser; sie werden auf GitHub Pages bereitgestellt.
 </p>
 
 <h2>9. Sicherungen</h2>
 <p>
-  Je nach Einstellungen Ihres Geräts kann Android die Daten der App (zum Beispiel Ihre Messungen und Einstellungen)
-  in Ihrem Google-Konto sichern (Android Auto Backup) und bei der Einrichtung eines neuen Geräts wiederherstellen.
-  Dies wird von Google und Ihrem Gerät durchgeführt, nicht von uns.
+  Je nach Einstellungen Ihres Geräts kann Android die Daten der App (Ihre Messungen, Grundrisse, den Diagnoseverlauf und
+  die Einstellungen) in Ihrem Google-Konto sichern (Android Auto Backup) und bei der Einrichtung eines neuen Geräts
+  wiederherstellen oder bei einer Übertragung von Gerät zu Gerät kopieren. Dies wird von Google und Ihrem Gerät
+  durchgeführt, nicht von uns.
 </p>
 
 <h2>10. Speicherdauer und Löschung</h2>
 <p>
   Wir speichern keine personenbezogenen Daten über Sie auf einem Server. Die von der App gespeicherten Daten
-  (Abschnitt 2) bleiben erhalten, bis Sie sie in der App löschen (eine Messung, den Verlauf) oder die App deinstallieren
-  bzw. ihre Daten in den Android-Einstellungen löschen. Es gibt kein Konto, das gelöscht werden müsste. Von Ihnen
+  (Abschnitt 2) bleiben erhalten, bis Sie sie in der App löschen (eine Messung, eine Diagnose, eine Sitzung des
+  Wächtermodus) oder die App deinstallieren bzw. ihre Daten in den Android-Einstellungen löschen; der Diagnoseverlauf
+  bewahrt die letzten 100 Ergebnisse auf. Eine vorübergehende Kopie einer exportierten Datei bleibt im Cache der App,
+  bis zum nächsten Export oder bis der Cache geleert wird. Es gibt kein Konto, das gelöscht werden müsste. Von Ihnen
   exportierte oder geteilte Dateien (Bilder, Messdateien, PDF-Berichte) sind gewöhnliche Dateien: Sie bleiben dort,
   wo Sie sie abgelegt haben, bis Sie sie selbst löschen.
 </p>
@@ -227,10 +278,11 @@
 
 <h2>13. Sicherheit</h2>
 <p>
-  Anfragen an Cloudflare, M-Lab und Google AdMob verwenden verschlüsselte Verbindungen (HTTPS oder sicheres WebSocket).
-  Pings und DNS-Prüfungen sind, wie bei diesen Protokollen üblich, nicht verschlüsselt und enthalten keine
-  personenbezogenen Inhalte. Die auf Ihrem Gerät gespeicherten Daten sind durch die App-Sandbox von Android geschützt.
-  Die lokale Station (Abschnitt 6) verwendet das Internet nicht.
+  Anfragen an den Speedtest und die Diagnoseseite von Cloudflare, an M-Lab und an Google verwenden verschlüsselte
+  Verbindungen (HTTPS oder sicheres WebSocket). Die kurzen Verbindungen zur Antwortzeitmessung und die DNS-Prüfungen sind,
+  wie bei solchen Prüfungen üblich, nicht verschlüsselt und enthalten keine personenbezogenen Inhalte. Die auf Ihrem
+  Gerät gespeicherten Daten sind durch die App-Sandbox von Android geschützt. Die lokale Station (Abschnitt 6) bleibt in
+  Ihrem lokalen Netzwerk und ist nicht verschlüsselt.
 </p>
 
 <h2>14. Änderungen dieser Erklärung</h2>
